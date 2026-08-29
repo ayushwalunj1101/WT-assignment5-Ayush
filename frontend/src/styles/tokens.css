@@ -1,0 +1,235 @@
+/* ==========================================================================
+   tokens.css - the only file in the project that declares a literal value.
+   Load order is fixed in main.jsx:
+   tokens -> base -> layout -> components -> forms -> table -> gradecard -> print.
+
+   Aesthetic: university grade sheet x Swiss annual report. Paper-toned
+   neutrals, one ink accent, hairline rules instead of shadows, a serif for
+   display type, a clean sans for UI, monospace with tabular figures for
+   every digit that renders.
+   ========================================================================== */
+
+:root {
+  /* color-scheme drives the native scrollbars, select caret and date picker,
+     so it is switched with the palette rather than left on "light dark". */
+  color-scheme: light;
+
+  /* --- Structure -------------------------------------------------------- */
+  --c-bg:             #F6F6F3;
+  --c-surface:        #FFFFFF;
+  --c-surface-subtle: #EFEFEA;
+  --c-surface-sunken: #E9E9E3;
+  --c-border:         #DDDDD5;
+  --c-border-strong:  #C4C4BA;
+  --c-border-hover:   #A9A99F;
+  --c-rule:           #1B1D21;
+
+  /* A 2% tint. Applied to even register rows only past eight rows. */
+  --c-zebra:          #FBFBF9;
+
+  /* --- Text ------------------------------------------------------------- */
+  --c-text:           #16181C;
+  --c-text-secondary: #454A52;
+  --c-text-muted:     #6B7078;
+  --c-text-inverse:   #FBFBF9;
+
+  /* --- Accent - deep ink blue, used sparingly --------------------------- */
+  --c-accent:         #1F3A5F;
+  --c-accent-hover:   #162C49;
+  --c-accent-active:  #0F2036;
+  --c-accent-soft:    #EAEFF6;
+  --c-accent-border:  #C3D0E2;
+  --c-focus-ring:     rgba(31, 58, 95, 0.22);
+
+  /* --- Semantics - muted, all >= 4.5:1 on #FFFFFF ----------------------- */
+  --c-pass: #2E5E4E;  --c-pass-bg: #E9F1ED;  --c-pass-border: #BFD6CC;
+  --c-fail: #8C2F2F;  --c-fail-bg: #F6EAEA;  --c-fail-border: #DFC2C2;
+  --c-warn: #8A6A1F;  --c-warn-bg: #F6F0E1;  --c-warn-border: #DFD0A9;
+  --c-info: #1F3A5F;  --c-info-bg: #EAEFF6;  --c-info-border: #C3D0E2;
+  --c-fail-focus-ring: rgba(140, 47, 47, 0.20);
+
+  /* --- Families - every stack ends in a generic so the page still reads
+         correctly when Google Fonts is unreachable on a lab machine. ------ */
+  --font-display: "Source Serif 4", Charter, "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-sans:    "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* --- Type scale - base 16px, ratio 1.200. Each step carries its own
+         line-height so vertical rhythm survives any size override. -------- */
+  --fs-micro:   0.75rem;    --lh-micro:   1rem;        /* 12px floor; 11px at >= 23.75rem */
+  --fs-xs:      0.75rem;    --lh-xs:      1.125rem;    /* 12 / 18 */
+  --fs-sm:      0.8125rem;  --lh-sm:      1.25rem;     /* 13 / 20 */
+  --fs-base:    0.875rem;   --lh-base:    1.375rem;    /* 14 / 22 */
+  --fs-body:    1rem;       --lh-body:    1.625rem;    /* 16 / 26 - inputs stay 16px so iOS never zooms */
+  --fs-lg:      1.125rem;   --lh-lg:      1.75rem;     /* 18 / 28 */
+  --fs-h4:      1.25rem;    --lh-h4:      1.75rem;     /* 20 / 28 */
+  --fs-h3:      1.5rem;     --lh-h3:      2rem;        /* 24 / 32 */
+  --fs-h2:      1.8125rem;  --lh-h2:      2.25rem;     /* 29 / 36 */
+  --fs-h1:      2.1875rem;  --lh-h1:      2.625rem;    /* 35 / 42 */
+  --fs-display: 2.625rem;   --lh-display: 2.875rem;    /* 42 / 46 - the SGPA figure only */
+
+  /* --- Tracking --------------------------------------------------------- */
+  --tr-eyebrow:  0.08em;   /* micro uppercase: eyebrows, table heads, dt */
+  --tr-badge:    0.06em;
+  --tr-doctitle: 0.14em;
+  --tr-sgpa:     0.10em;
+  --tr-xs:       0.01em;
+  --tr-h3:      -0.005em;
+  --tr-h2:      -0.01em;
+  --tr-h1:      -0.015em;
+  --tr-display: -0.02em;
+
+  /* --- Weights ---------------------------------------------------------- */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* --- Spacing ---------------------------------------------------------- */
+  --s-1:4px;  --s-2:8px;  --s-3:12px; --s-4:16px; --s-5:20px;
+  --s-6:24px; --s-7:32px; --s-8:40px; --s-9:48px; --s-10:64px; --s-11:80px;
+
+  /* --- Radii - 6px is the ceiling --------------------------------------- */
+  --r-xs:2px; --r-sm:3px; --r-md:4px; --r-lg:6px; --r-dot:999px;
+
+  /* --- Elevation - a border is preferred over a shadow everywhere -------- */
+  --e-0: none;
+  --e-1: 0 1px 0 0 rgba(22,24,28,0.04);
+  --e-2: 0 1px 2px rgba(22,24,28,0.05), 0 0 0 1px rgba(22,24,28,0.03);
+  --e-3: 0 6px 16px -4px rgba(22,24,28,0.10), 0 0 0 1px rgba(22,24,28,0.06);
+  --focus:      0 0 0 3px var(--c-focus-ring);
+  --focus-fail: 0 0 0 3px var(--c-fail-focus-ring);
+
+  /* --- Layout ----------------------------------------------------------- */
+  --w-page:  1080px;
+  --w-doc:    880px;   /* the grade sheet. Wider than A4 on screen so the
+                          Subject column has room; print.css re-fits to paper. */
+  --w-form:   720px;
+  --w-prose:  680px;
+  --measure:   68ch;
+  --nav-h:     56px;
+  --aside-w:  20rem;
+  --gutter:    16px;   /* 20px at >= 40rem, 24px at >= 48rem (below) */
+
+  /* --- Control metrics --------------------------------------------------- */
+  --h-control:  40px;
+  --h-btn:      38px;
+  --h-btn-sm:   32px;
+  --h-btn-lg:   44px;
+  --w-marks-input: 96px;
+  --touch-min:  44px;
+
+  /* --- Motion ----------------------------------------------------------- */
+  --t-fast: .12s;
+  --t-mid:  .18s;
+  --ease:   cubic-bezier(.2, 0, .2, 1);
+
+  /* --- Stacking --------------------------------------------------------- */
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-toast:  60;
+  --z-skip:  100;
+
+  /* --- Breakpoints. Media queries cannot read custom properties; these
+         mirror the literals used across the sheets so the set is documented
+         in one place.
+         xs 380 - sm 600 - md 640 - lg 768 - xl 1024 - 2xl 1280 (px) ------- */
+  --bp-xs:  23.75rem;
+  --bp-sm:  37.5rem;
+  --bp-md:  40rem;
+  --bp-lg:  48rem;
+  --bp-xl:  64rem;
+  --bp-2xl: 80rem;
+}
+
+/* The canonical 11px micro step returns once there is room for it. Written as
+   a min-width query so the whole set stays mobile-first. */
+@media (min-width: 23.75rem) {
+  :root { --fs-micro: 0.6875rem; }
+}
+
+/* The gutter is the one token with three values; mobile-first it lands on the
+   specified 16 / 20 / 24px steps. */
+@media (min-width: 40rem) { :root { --gutter: 20px; } }
+@media (min-width: 48rem) { :root { --gutter: 24px; } }
+
+/* ==========================================================================
+   Dark palette. Declared twice on purpose: once for the explicit
+   data-theme="dark" choice, once for the system preference guarded by
+   :not([data-theme="light"]) so an explicit light choice always wins.
+   Surfaces separate by border, not by shadow.
+   ========================================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-bg:             #0F1114;
+  --c-surface:        #16191D;
+  --c-surface-subtle: #1C2026;
+  --c-surface-sunken: #101317;
+  --c-border:         #262B32;
+  --c-border-strong:  #363C45;
+  --c-border-hover:   #4A515B;
+  --c-rule:           #C9CDD3;
+  --c-zebra:          #191C21;
+
+  --c-text:           #E9EBEE;
+  --c-text-secondary: #B2B8C0;
+  --c-text-muted:     #838A94;
+  --c-text-inverse:   #0F1114;
+
+  --c-accent:         #8FB0DC;
+  --c-accent-hover:   #A8C3E8;
+  --c-accent-active:  #C0D4EF;
+  --c-accent-soft:    #1A2534;
+  --c-accent-border:  #2E4460;
+  --c-focus-ring:     rgba(143, 176, 220, 0.30);
+
+  --c-pass: #7FBBA5;  --c-pass-bg: #16241F;  --c-pass-border: #2C4439;
+  --c-fail: #D98E8E;  --c-fail-bg: #271818;  --c-fail-border: #4A2E2E;
+  --c-warn: #CBAE6E;  --c-warn-bg: #241F14;  --c-warn-border: #443A24;
+  --c-info: #8FB0DC;  --c-info-bg: #1A2534;  --c-info-border: #2E4460;
+  --c-fail-focus-ring: rgba(217, 142, 142, 0.24);
+
+  --e-1: none;
+  --e-2: none;
+  --e-3: 0 8px 24px -6px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --c-bg:             #0F1114;
+    --c-surface:        #16191D;
+    --c-surface-subtle: #1C2026;
+    --c-surface-sunken: #101317;
+    --c-border:         #262B32;
+    --c-border-strong:  #363C45;
+    --c-border-hover:   #4A515B;
+    --c-rule:           #C9CDD3;
+    --c-zebra:          #191C21;
+
+    --c-text:           #E9EBEE;
+    --c-text-secondary: #B2B8C0;
+    --c-text-muted:     #838A94;
+    --c-text-inverse:   #0F1114;
+
+    --c-accent:         #8FB0DC;
+    --c-accent-hover:   #A8C3E8;
+    --c-accent-active:  #C0D4EF;
+    --c-accent-soft:    #1A2534;
+    --c-accent-border:  #2E4460;
+    --c-focus-ring:     rgba(143, 176, 220, 0.30);
+
+    --c-pass: #7FBBA5;  --c-pass-bg: #16241F;  --c-pass-border: #2C4439;
+    --c-fail: #D98E8E;  --c-fail-bg: #271818;  --c-fail-border: #4A2E2E;
+    --c-warn: #CBAE6E;  --c-warn-bg: #241F14;  --c-warn-border: #443A24;
+    --c-info: #8FB0DC;  --c-info-bg: #1A2534;  --c-info-border: #2E4460;
+    --c-fail-focus-ring: rgba(217, 142, 142, 0.24);
+
+    --e-1: none;
+    --e-2: none;
+    --e-3: 0 8px 24px -6px rgba(0, 0, 0, 0.6);
+  }
+}

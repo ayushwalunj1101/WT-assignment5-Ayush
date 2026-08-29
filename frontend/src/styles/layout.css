@@ -1,0 +1,422 @@
+/* ==========================================================================
+   layout.css - the shell, the masthead, the footer, containers and page
+   grids. Mobile-first: every breakpoint here is a min-width query in rem so
+   it respects the reader's own base font size.
+   ========================================================================== */
+
+/* --- Shell --------------------------------------------------------------- */
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#main,
+.app-main {
+  flex: 1 0 auto;
+  padding-block: var(--s-2) var(--s-10);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--w-page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--doc   { max-width: var(--w-doc); }
+.container--form  { max-width: var(--w-form); }
+.container--prose { max-width: var(--w-prose); }
+
+/* Vertical rhythm between the major blocks of a page. */
+.section + .section {
+  margin-top: var(--s-8);
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+
+.section__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--tr-h3);
+  font-weight: var(--fw-semibold);
+}
+
+/* A plain framed surface. Border, never a lifted shadow. */
+.panel {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  box-shadow: var(--e-1);
+}
+
+.panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.panel__title {
+  margin: 0;
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.toolbar--end {
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Site header - 56px, sticky, hairline bottom rule, no shadow.
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border-strong);
+}
+
+/* Carries the container metrics itself so the masthead is correct whether or
+   not the component also puts .container on this element. */
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  width: 100%;
+  max-width: var(--w-page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  min-height: var(--nav-h);
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  margin-right: auto;
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.site-header__brand:hover {
+  color: var(--c-text);
+}
+
+.site-header__brand:hover .site-header__wordmark {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The one accent-filled element in this region. */
+.site-header__emblem,
+.emblem {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  background: var(--c-accent);
+  color: #FFFFFF;
+  border-radius: var(--r-xs);
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: 0.9375rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.site-header__titles {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.site-header__wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: 1.0625rem;   /* 17px - a masthead size, not a scale step */
+  line-height: 1.25;
+  letter-spacing: var(--tr-h3);
+  color: var(--c-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-header__kicker {
+  display: none;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s-1);
+  height: var(--nav-h);
+}
+
+.site-header__nav ul {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header__nav li + li {
+  margin-top: 0;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--nav-h);
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.nav-link:hover {
+  color: var(--c-text);
+}
+
+/* NavLink sets aria-current itself; the class hooks cover both of
+   react-router's conventions in case a className callback is used. */
+.nav-link[aria-current="page"],
+.nav-link.is-active,
+.nav-link.active {
+  color: var(--c-text);
+  font-weight: var(--fw-semibold);
+}
+
+/* A 2px rule flush to the header's own bottom border - not a pill, not a fill. */
+.nav-link[aria-current="page"]::after,
+.nav-link.is-active::after,
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: var(--s-3);
+  right: var(--s-3);
+  bottom: -1px;
+  height: 2px;
+  background: var(--c-accent);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+@media (min-width: 48rem) {
+  .site-header__kicker { display: block; }
+}
+
+/* ==========================================================================
+   Page header
+   ========================================================================== */
+
+.page-header {
+  padding: var(--s-8) 0 var(--s-6);
+  margin-bottom: var(--s-7);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.page-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.page-header__text {
+  min-width: 0;
+  flex: 1 1 22rem;
+}
+
+.page-header__eyebrow {
+  display: block;
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.page-header__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tr-h2);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+}
+
+.page-header__description {
+  max-width: var(--measure);
+  margin: var(--s-3) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-secondary);
+}
+
+.page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   Page grids
+   ========================================================================== */
+
+/* Dashboard tiles: 1-up, 2x2 from 768px, 4-up from 1024px. */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+}
+
+@media (min-width: 48rem) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+}
+
+/* Distribution beside the topper / recent list. */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-6);
+}
+
+@media (min-width: 64rem) {
+  .split-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split-grid--aside { grid-template-columns: minmax(0, 1fr) var(--aside-w); }
+
+  /* Panels size to their own content rather than being stretched to match the
+     tallest sibling. The dashboard pairs an eight-row grade distribution with
+     a four-line topper note; stretching left the topper panel two-thirds
+     empty, which reads as a missing component rather than a short one. */
+  .split-grid { align-items: start; }
+}
+
+/* Marks entry: single column, then form + sticky LiveSummary aside at 1024px. */
+.entry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .entry-layout {
+    grid-template-columns: minmax(0, 1fr) var(--aside-w);
+    gap: var(--s-7);
+  }
+}
+
+.entry-layout__main { min-width: 0; }
+
+.entry-layout__aside { min-width: 0; }
+
+@media (min-width: 64rem) {
+  .entry-layout__aside {
+    position: sticky;
+    top: var(--s-6);
+  }
+}
+
+/* ==========================================================================
+   Site footer
+   ========================================================================== */
+
+.site-footer {
+  margin-top: var(--s-10);
+  padding-block: var(--s-6);
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-border-strong);
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-6);
+  width: 100%;
+  max-width: var(--w-page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer__institute {
+  font-weight: var(--fw-medium);
+  color: var(--c-text-secondary);
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+.site-footer a:hover {
+  color: var(--c-text);
+}

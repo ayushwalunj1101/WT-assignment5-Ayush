@@ -1,0 +1,133 @@
+/* ==========================================================================
+   print.css - loaded last so it wins at equal specificity.
+   Target output: one A4 page, no second page, no clipped column.
+   ========================================================================== */
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 15mm;
+  }
+
+  /* Force the light palette regardless of data-theme.
+     The third selector matters: the dark tokens also live behind
+     :root:not([data-theme="light"]) inside a prefers-color-scheme block, and
+     without matching that specificity a reader whose OS is in dark mode would
+     print an ink-heavy grey sheet. */
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --c-bg:#FFF; --c-surface:#FFF; --c-surface-subtle:#EFEFEA; --c-surface-sunken:#F4F4F0;
+    --c-border:#999; --c-border-strong:#666; --c-rule:#000;
+    --c-text:#000; --c-text-secondary:#222; --c-text-muted:#444;
+  }
+
+  .skip-link, .site-header, .site-footer, .page-header__actions, .grade-card-toolbar,
+  .btn, .toast, .callout, .live-summary, .theme-toggle, .empty-state, .no-print,
+  .pagination, .results-search, .error-summary, .loading-block,
+  [data-print="hide"] { display: none !important; }
+
+  html, body { background:#fff !important; color:#000 !important; font-size:10.5pt; margin:0; padding:0; }
+  .container, .grade-card {
+    max-width:100% !important; width:100% !important; margin:0 !important; padding:0 !important;
+    border:0 !important; border-radius:0 !important; box-shadow:none !important; background:#fff !important;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  #main, .app-main { padding:0 !important; }
+
+  .grade-card__masthead { border-bottom:1.5pt solid #000 !important; }
+  .grade-card__summary  { border-top:1.5pt solid #000 !important; }
+  .marks-table th, .marks-table td { border-color:#999 !important; color:#000 !important; }
+  .marks-table thead th { background:#EFEFEA !important; }
+  .sgpa-panel { background:#F4F4F0 !important; border:0.75pt solid #666 !important; }
+  .badge, .status-badge { border:0.75pt solid #666 !important; background:transparent !important; color:#000 !important; }
+
+  .grade-card__institute { font-size:20pt; }
+  .grade-card__doctitle  { font-size:8pt; }
+  .grade-card__particulars dt { font-size:7.5pt; }
+  .grade-card__particulars dd { font-size:10pt; }
+  .marks-table { font-size:9.5pt; }
+  .sgpa-panel__value { font-size:26pt; }
+  .grade-card__footer { font-size:7.5pt; }
+
+  /* The <600px stacked-card transform must NOT apply on paper. Without this
+     block a narrow print viewport emits the mobile card layout, and the
+     grade sheet becomes two pages with no table header. */
+  .marks-table, .marks-table tbody, .marks-table tr, .marks-table td { display: revert !important; }
+  .marks-table thead { display: table-header-group !important; position:static !important;
+                       width:auto !important; height:auto !important; clip:auto !important; }
+  .marks-table td::before { content:none !important; }
+  .marks-table tfoot { display: table-footer-group; }
+  .marks-table tfoot tr, .marks-table tfoot td, .marks-table tfoot th {
+    display: revert !important; padding:6pt 8pt !important; border:0 !important;
+    border-top:1pt solid #666 !important; border-radius:0 !important;
+  }
+  .marks-table tfoot td::before, .marks-table tfoot th::before { content:none !important; }
+  .marks-table tr { padding:0 !important; margin:0 !important; border:0 !important;
+                    border-radius:0 !important; background:transparent !important; }
+  /* 3pt, not 5pt. Six rows of vertical padding is the largest single block of
+     compressible space on the sheet, and trimming 2pt a side recovers roughly
+     30px - the difference between one page and two. */
+  .marks-table td { padding:3pt 6pt !important; border:0 !important;
+                    border-bottom:0.5pt solid #999 !important; }
+  .marks-table th { padding:3pt 6pt !important; }
+  .grade-card__emblem { margin-bottom: 4pt !important; }
+
+  /* The register, if anyone prints the list rather than a sheet. */
+  .table-scroll { overflow: visible !important; border:0 !important; border-radius:0 !important; }
+  .results-table { min-width:0 !important; font-size:9pt; }
+  .results-table .col-programme, .results-table .col-semester, .results-table .col-updated { display: table-cell !important; }
+
+  .grade-card, .marks-table, .grade-card__summary, tr, td, th { break-inside:avoid; page-break-inside:avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  a[href]::after { content: none !important; }
+  a { color:#000 !important; text-decoration: none !important; }
+  .print-only { display: block !important; }
+
+  /* ------------------------------------------------------------------------
+     One sheet, not two. Measured on A4 at 96dpi with 12mm margins the card
+     came to 1060px against 1031px of usable height - 29px over, which puts a
+     single footer line on a second page. The vertical rhythm is tightened
+     here rather than by scaling the type, so the printed figures stay the
+     same size as the screen's.
+     ------------------------------------------------------------------------ */
+  .grade-card__masthead   { padding-bottom: 6pt !important; margin-bottom: 8pt !important; }
+  .grade-card__particulars{ gap: 5pt 16pt !important; margin: 8pt 0 !important;
+                            padding-bottom: 6pt !important; }
+  .grade-card__particulars > div,
+  .grade-card__particulars > dl > div { margin: 0 !important; }
+  .grade-card__particulars dt { margin-bottom: 1pt !important; }
+  .marks-table            { margin: 8pt 0 !important; }
+  .grade-card__summary    { margin: 8pt 0 !important; padding: 8pt 0 !important; }
+  .grade-card__footer     { margin-top: 8pt !important; padding-top: 6pt !important; }
+
+  /* The summary's two-column layout and the horizontal facts row are both
+     gated on min-width:48rem (768px). Paper is narrower than that - A4 less
+     12mm margins is about 703px - so on print the block silently fell back to
+     the stacked phone layout and grew from 144px to 281px, which is what
+     pushed the sheet onto a second page. Paper is not a small screen: the
+     desktop arrangement is restored explicitly. */
+  .grade-card__summary {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 16pt !important;
+  }
+  .summary-facts { flex-direction: row !important; gap: 14pt !important; }
+
+  /* #root carries min-height:100vh so the footer sits at the bottom of a short
+     screen. On paper a viewport unit resolves to the full page box, so the
+     shell alone reserved an entire A4 and pushed a second, blank-ish page out
+     of a sheet that otherwise fitted. Viewport units have no business in a
+     print layout. */
+  html, body, #root {
+    min-height: 0 !important;
+    height: auto !important;
+    display: block !important;
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="vit-mark-title">
+  <title id="vit-mark-title">Vishwakarma Institute of Technology</title>
+  <rect width="32" height="32" rx="4" fill="#1F3A5F" />
+  <g fill="#FBFBF9">
+    <path d="M6.8 9 L16 24.2 L25.2 9 L20.2 9 L16 17.6 L11.8 9 Z" />
+    <rect x="5.6" y="8" width="7.4" height="1.8" />
+    <rect x="19" y="8" width="7.4" height="1.8" />
+  </g>
+</svg>

@@ -1,0 +1,546 @@
+/* ==========================================================================
+   forms.css - fields, labels, help text, error states, the subject rows and
+   the live summary.
+
+   Two rules run through the whole file:
+   inputs are 16px so iOS never zooms on focus, and the help-text line is
+   always reserved so replacing a hint with an error never shifts the layout.
+   ========================================================================== */
+
+.form {
+  max-width: var(--w-form);
+}
+
+.entry-layout .form,
+.entry-layout__main .form {
+  max-width: none;
+}
+
+.form-section {
+  margin: 0 0 var(--s-6);
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.form-section__legend,
+.form-section > legend {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--s-4);
+  padding: 0 0 var(--s-2);
+  border-bottom: 1px solid var(--c-border);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+/* ==========================================================================
+   Field
+   ========================================================================== */
+
+.field {
+  margin-bottom: var(--s-5);
+  min-width: 0;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field__label,
+.field > label {
+  display: block;
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-secondary);
+}
+
+/* The visible marker is decorative; Field also renders a visually-hidden
+   " (required)" for screen readers. */
+.field__required {
+  color: var(--c-fail);
+  font-weight: var(--fw-semibold);
+}
+
+.field__control {
+  display: block;
+  min-width: 0;
+}
+
+/* One reserved line under every control. Hint and error share the metrics so
+   swapping one for the other cannot move the field below it. */
+.field__hint,
+.field__error,
+.field__message {
+  display: block;
+  min-height: var(--lh-xs);
+  margin-top: var(--s-2);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+}
+
+.field__hint {
+  color: var(--c-text-muted);
+}
+
+.field__error {
+  color: var(--c-fail);
+  font-weight: var(--fw-medium);
+}
+
+.field__warning {
+  color: var(--c-warn);
+  font-weight: var(--fw-medium);
+}
+
+/* ==========================================================================
+   Controls
+   ========================================================================== */
+
+.input,
+.select,
+.textarea,
+.field input:not([type="checkbox"]):not([type="radio"]),
+.field select,
+.field textarea {
+  width: 100%;
+  height: var(--h-control);
+  padding: 0 var(--s-3);
+  background: var(--c-surface);
+  color: var(--c-text);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-sm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: normal;
+  transition: border-color var(--t-fast) var(--ease),
+              box-shadow var(--t-fast) var(--ease);
+}
+
+/* Native select keeps its own caret so it follows color-scheme in both
+   themes; only the frame is restyled. */
+.select,
+.field select {
+  padding-right: var(--s-2);
+  cursor: pointer;
+}
+
+.textarea,
+.field textarea {
+  height: auto;
+  min-height: 6rem;
+  padding: var(--s-3);
+  line-height: var(--lh-body);
+  resize: vertical;
+}
+
+.input:hover:not(:disabled),
+.select:hover:not(:disabled),
+.textarea:hover:not(:disabled),
+.field input:hover:not(:disabled),
+.field select:hover:not(:disabled),
+.field textarea:hover:not(:disabled) {
+  border-color: var(--c-border-hover);
+}
+
+/* The outline is replaced, never removed: the accent border plus the focus
+   ring is the replacement. */
+.input:focus,
+.select:focus,
+.textarea:focus,
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--c-accent);
+  box-shadow: var(--focus);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled,
+.field input:disabled,
+.field select:disabled,
+.field textarea:disabled {
+  background: var(--c-surface-subtle);
+  color: var(--c-text-muted);
+  cursor: not-allowed;
+}
+
+.input:read-only:not(:disabled) {
+  background: var(--c-surface-subtle);
+  color: var(--c-text-secondary);
+}
+
+/* Invalid: the border and the ring change. No red fill behind the value the
+   student is trying to correct. */
+.input--error,
+.input[aria-invalid="true"],
+.field--error .input,
+.field--error input,
+.field--error select,
+.field--error textarea {
+  border-color: var(--c-fail);
+}
+
+.input[aria-invalid="true"]:focus,
+.input--error:focus,
+.field--error .input:focus,
+.field--error input:focus,
+.field--error select:focus,
+.field--error textarea:focus {
+  border-color: var(--c-fail);
+  box-shadow: var(--focus-fail);
+}
+
+.input--mono,
+.input--prn {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Marks boxes: right-aligned monospace, 96px wide, and never wider than the
+   cell they sit in on a 390px screen. */
+.input--marks {
+  width: var(--w-marks-input);
+  max-width: 100%;
+  text-align: right;
+}
+
+.input--credits {
+  width: 5.5rem;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+/* type="text" inputMode="numeric" is used everywhere, but if a number input
+   ever appears its spinners must not fight the mono alignment. */
+.input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.input[type="number"]::-webkit-outer-spin-button,
+.input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Student fields
+   ========================================================================== */
+
+.student-fields__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--s-4);
+}
+
+@media (min-width: 40rem) {
+  .student-fields__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-fields__grid > .field--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==========================================================================
+   Subject rows - one bordered fieldset per subject, four of them.
+   Layout: code and title full width, then MSE and ESE side by side at
+   1fr 1fr so the pairing stays visible even at 390px.
+   ========================================================================== */
+
+.subject-card {
+  margin: 0 0 var(--s-5);
+  padding: var(--s-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  min-inline-size: 0;
+}
+
+.subject-card__legend,
+.subject-card > legend {
+  padding: 0 var(--s-2);
+  margin-left: calc(var(--s-2) * -1);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.subject-card__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--s-4);
+}
+
+/* Everything spans the row by default; the marks pair is the exception.
+   The pair is recognised by its own classes, by a wrapper, or by position
+   (code, title, credits, MSE, ESE) so any of the three markups works. */
+.subject-card__grid > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.subject-card__grid > .field--mse,
+.subject-card__grid > .field--ese,
+.subject-card__grid > :nth-child(4),
+.subject-card__grid > :nth-child(5) {
+  grid-column: span 1;
+}
+
+.subject-card__grid > .field--full,
+.subject-card__grid > .subject-card__marks,
+.subject-card__grid > .subject-card__derived {
+  grid-column: 1 / -1;
+}
+
+.subject-card__marks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--s-4);
+}
+
+/* The derived total and grade for the row - read-only, never an input. */
+.subject-card__derived {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-5);
+  margin-top: var(--s-1);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-border);
+}
+
+.subject-card__derived-label {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.subject-card__derived-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+}
+
+.subject-card__derived-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+
+/* ==========================================================================
+   Live summary - a sticky bottom bar while the keyboard is up, a sticky
+   aside from 1024px. Provisional: the server confirms on save.
+   ========================================================================== */
+
+.live-summary {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: var(--s-4) var(--gutter);
+  padding-bottom: calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+  background: var(--c-surface);
+  border-top: 2px solid var(--c-accent);
+}
+
+.live-summary__title {
+  margin: 0 0 var(--s-3);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.live-summary__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3) var(--s-4);
+  margin: 0;
+}
+
+.live-summary__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.live-summary__label {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.live-summary__value {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-lg);
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+}
+
+.live-summary__note {
+  margin: var(--s-3) 0 0;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-muted);
+}
+
+/* The bottom bar keeps only the running figures; the note would cost a line
+   the keyboard has already taken. */
+@media (max-height: 30rem) {
+  .live-summary__note { display: none; }
+}
+
+@media (min-width: 64rem) {
+  .live-summary {
+    position: sticky;
+    top: var(--s-6);
+    bottom: auto;
+    margin-inline: 0;
+    padding: var(--s-5);
+    padding-bottom: var(--s-5);
+    border: 1px solid var(--c-border-strong);
+    border-top: 1px solid var(--c-border-strong);
+    border-left: 3px solid var(--c-accent);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+  }
+
+  .live-summary__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+
+  .live-summary__note { display: block; }
+}
+
+/* ==========================================================================
+   Form actions - stacked and full width below 640px, primary on top
+   regardless of DOM order.
+   ========================================================================== */
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--c-border);
+}
+
+.form-actions .btn {
+  width: 100%;
+}
+
+.form-actions .btn--primary {
+  order: -1;
+}
+
+@media (min-width: 40rem) {
+  .form-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .form-actions .btn {
+    width: auto;
+  }
+
+  .form-actions .btn--primary {
+    order: 0;
+  }
+
+  .form-actions__spacer {
+    margin-right: auto;
+  }
+}
+
+/* ==========================================================================
+   Register search and filter
+   ========================================================================== */
+
+.results-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3) var(--s-4);
+  margin-bottom: var(--s-5);
+}
+
+.results-search .field {
+  margin-bottom: 0;
+}
+
+@media (min-width: 40rem) {
+  .results-search {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    align-items: start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Subject card, condensed. Below 720px the fields stay stacked one per row,
+   which is the only workable shape on a phone. From 720px the card becomes a
+   12-column grid and collapses to two rows:
+
+       [ Code 3 ][ Title 9                                                  ]
+       [ Cr 2 ][ MSE 3 ][ ESE 3 ][ Total / Grade / Result 4                 ]
+
+   Four subjects entered one under the other is the whole job of this screen,
+   so the height of one card is multiplied by four - a full-width row for a
+   single-digit Credits box costs more than it earns.
+   -------------------------------------------------------------------------- */
+@media (min-width: 720px) {
+  .subject-card__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--s-4);
+    align-items: start;
+  }
+
+  .subject-card__grid > :nth-child(1) { grid-column: span 3; }  /* Code  */
+  .subject-card__grid > :nth-child(2) { grid-column: span 9; }  /* Title */
+
+  .subject-card__grid > .field--credits { grid-column: span 2; }
+  .subject-card__grid > .field--mse     { grid-column: span 3; }
+  .subject-card__grid > .field--ese     { grid-column: span 3; }
+
+  /* The derived figures move up beside the marks rather than sitting on their
+     own rule below them, so the eye reads MSE, ESE and the resulting grade in
+     one sweep. The top border belongs to the stacked layout only. */
+  .subject-card__grid > .subject-card__derived {
+    grid-column: span 4;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    min-height: var(--control-h, 2.5rem);
+    align-items: center;
+    justify-content: flex-end;
+  }
+}

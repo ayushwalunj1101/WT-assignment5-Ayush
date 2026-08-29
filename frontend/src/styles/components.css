@@ -1,0 +1,592 @@
+/* ==========================================================================
+   components.css - buttons, callouts, badges, stat cards, empty states,
+   the distribution bars, the loading block, the theme toggle, the error
+   summary and pagination.
+
+   Accent budget: at most one accent-filled element per viewport region.
+   Everything else earns emphasis from weight, size and rules.
+   ========================================================================== */
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: var(--h-btn);
+  padding: 0 var(--s-4);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease);
+}
+
+/* The design system fixes the button at 38px; a coarse pointer still gets a
+   44px target, which is the accessibility floor rather than a restyle. */
+@media (pointer: coarse) {
+  .btn { min-height: var(--touch-min); }
+}
+
+.btn--sm { height: var(--h-btn-sm); padding: 0 var(--s-3); }
+.btn--lg { height: var(--h-btn-lg); padding: 0 var(--s-5); font-size: var(--fs-base); }
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-text-inverse);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--c-accent-hover);
+  border-color: var(--c-accent-hover);
+  color: var(--c-text-inverse);
+}
+
+.btn--primary:active:not(:disabled) {
+  background: var(--c-accent-active);
+  border-color: var(--c-accent-active);
+}
+
+.btn--secondary {
+  background: var(--c-surface);
+  border-color: var(--c-border-strong);
+  color: var(--c-text);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--c-surface-subtle);
+  border-color: var(--c-border-hover);
+  color: var(--c-text);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--c-text-secondary);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--c-surface-subtle);
+  color: var(--c-text);
+}
+
+.btn--destructive {
+  background: var(--c-surface);
+  border-color: var(--c-fail-border);
+  color: var(--c-fail);
+}
+
+.btn--destructive:hover:not(:disabled) {
+  background: var(--c-fail);
+  border-color: var(--c-fail);
+  color: var(--c-text-inverse);
+}
+
+.btn--destructive:focus-visible {
+  outline-color: var(--c-fail);
+}
+
+/* Links that must sit in a row of buttons. */
+.btn,
+a.btn:hover {
+  text-decoration: none;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+/* ==========================================================================
+   Theme toggle - ghost icon button
+   ========================================================================== */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--s-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.theme-toggle:hover {
+  background: var(--c-surface-subtle);
+  color: var(--c-text);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (pointer: coarse) {
+  .theme-toggle { min-width: var(--touch-min); height: var(--touch-min); }
+}
+
+/* ==========================================================================
+   Callout - the page-level notice. Semantic left edge, no icon set.
+   ========================================================================== */
+
+.callout {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-info-border);
+  border-left: 3px solid var(--c-info);
+  border-radius: var(--r-md);
+  background: var(--c-info-bg);
+  color: var(--c-text-secondary);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+}
+
+.callout + .callout,
+.callout + .section,
+.section + .callout {
+  margin-top: var(--s-4);
+}
+
+.callout__title {
+  margin: 0 0 var(--s-1);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--c-info);
+}
+
+.callout__body {
+  max-width: var(--measure);
+}
+
+.callout__body p:last-child { margin-bottom: 0; }
+
+.callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.callout--info    { border-color: var(--c-info-border); border-left-color: var(--c-info); background: var(--c-info-bg); }
+.callout--info    .callout__title { color: var(--c-info); }
+
+.callout--success,
+.callout--pass    { border-color: var(--c-pass-border); border-left-color: var(--c-pass); background: var(--c-pass-bg); }
+.callout--success .callout__title,
+.callout--pass    .callout__title { color: var(--c-pass); }
+
+.callout--warn,
+.callout--atkt    { border-color: var(--c-warn-border); border-left-color: var(--c-warn); background: var(--c-warn-bg); }
+.callout--warn    .callout__title,
+.callout--atkt    .callout__title { color: var(--c-warn); }
+
+.callout--error,
+.callout--fail    { border-color: var(--c-fail-border); border-left-color: var(--c-fail); background: var(--c-fail-bg); }
+.callout--error   .callout__title,
+.callout--fail    .callout__title { color: var(--c-fail); }
+
+/* ==========================================================================
+   Badges. PASS -> pass tokens, ATKT -> warn tokens, FAIL -> fail tokens.
+   Grades AA..DD render as plain mono 600 text; only FF takes a badge.
+   ========================================================================== */
+
+.badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-xs);
+  background: var(--c-surface-subtle);
+  color: var(--c-text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-badge);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge--pass,
+.status-badge--pass,
+.badge[data-status="PASS"],
+.status-badge[data-status="PASS"] {
+  background: var(--c-pass-bg);
+  border-color: var(--c-pass-border);
+  color: var(--c-pass);
+}
+
+.badge--warn,
+.badge--atkt,
+.status-badge--warn,
+.status-badge--atkt,
+.badge[data-status="ATKT"],
+.status-badge[data-status="ATKT"] {
+  background: var(--c-warn-bg);
+  border-color: var(--c-warn-border);
+  color: var(--c-warn);
+}
+
+.badge--fail,
+.status-badge--fail,
+.badge[data-status="FAIL"],
+.status-badge[data-status="FAIL"],
+.badge[data-grade="FF"],
+.status-badge[data-grade="FF"] {
+  background: var(--c-fail-bg);
+  border-color: var(--c-fail-border);
+  color: var(--c-fail);
+}
+
+.badge--info,
+.status-badge--info {
+  background: var(--c-info-bg);
+  border-color: var(--c-info-border);
+  color: var(--c-info);
+}
+
+.badge--neutral,
+.status-badge--neutral {
+  background: var(--c-surface-subtle);
+  border-color: var(--c-border-strong);
+  color: var(--c-text-secondary);
+}
+
+/* A grade letter is typography, not paint. */
+.grade-letter {
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+}
+
+.grade-letter--fail {
+  color: var(--c-fail);
+}
+
+/* ==========================================================================
+   Stat cards
+   ========================================================================== */
+
+.stat-card {
+  padding: var(--s-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--e-1);
+}
+
+/* Exactly one tile per dashboard carries this: the class-average SGPA. */
+.stat-card--accent {
+  border-left: 3px solid var(--c-accent);
+}
+
+.stat-card__label {
+  display: block;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.stat-card__value {
+  display: block;
+  margin-top: var(--s-2);
+  font-size: 1.875rem;   /* 30px */
+  line-height: 2.25rem;  /* 36px */
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+}
+
+.stat-card__context {
+  display: block;
+  margin-top: var(--s-2);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-muted);
+}
+
+/* ==========================================================================
+   Empty state - a hairline square, never an illustration, never an emoji.
+   ========================================================================== */
+
+.empty-state {
+  max-width: 420px;
+  margin-inline: auto;
+  padding: var(--s-10) var(--s-6);
+  text-align: center;
+}
+
+.empty-state__glyph {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto var(--s-4);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-xs);
+}
+
+.empty-state__title {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+}
+
+.empty-state__text {
+  margin: 0 auto;
+  max-width: 36ch;
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--c-text-muted);
+}
+
+.empty-state__action {
+  margin-top: var(--s-5);
+}
+
+/* ==========================================================================
+   Loading block - visible text, no shimmer sweep.
+   ========================================================================== */
+
+.loading-block {
+  padding: var(--s-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+
+.loading-block__text {
+  margin-bottom: var(--s-4);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-muted);
+}
+
+.loading-block__row {
+  height: 12px;
+  border-radius: var(--r-xs);
+  background: var(--c-surface-sunken);
+  animation: loading-pulse 1.4s ease-in-out infinite;
+}
+
+.loading-block__row + .loading-block__row {
+  margin-top: var(--s-3);
+}
+
+.loading-block__row:nth-child(even) { width: 82%; }
+.loading-block__row:last-child      { width: 64%; }
+
+@keyframes loading-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-block__row {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* ==========================================================================
+   Grade distribution - the only chart in the application. Eight CSS bars,
+   no SVG, no library, no donut. The bar width comes from an inline --pct.
+   ========================================================================== */
+
+.grade-distribution,
+.distribution-bars {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grade-distribution__row,
+.distribution-bars__row,
+.grade-distribution li,
+.distribution-bars li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: var(--s-3);
+  margin: 0;
+}
+
+.grade-distribution__label,
+.distribution-bars__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text-secondary);
+}
+
+.grade-distribution__track,
+.distribution-bars__track {
+  height: 8px;
+  background: var(--c-surface-sunken);
+  border-radius: var(--r-dot);
+  overflow: hidden;
+}
+
+.grade-distribution__bar,
+.distribution-bars__bar {
+  display: block;
+  height: 100%;
+  width: calc(var(--pct, 0) * 1%);
+  min-width: 0;
+  background: var(--c-accent);
+  border-radius: inherit;
+}
+
+.grade-distribution__row--fail .grade-distribution__bar,
+.distribution-bars__row--fail .distribution-bars__bar,
+.grade-distribution__bar--fail,
+.distribution-bars__bar--fail,
+[data-grade="FF"] .grade-distribution__bar,
+[data-grade="FF"] .distribution-bars__bar {
+  background: var(--c-fail);
+}
+
+.grade-distribution__count,
+.distribution-bars__count {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-secondary);
+  text-align: right;
+}
+
+/* ==========================================================================
+   Error summary - the focus target after a failed submit.
+   ========================================================================== */
+
+.error-summary {
+  margin-bottom: var(--s-6);
+  padding: var(--s-4);
+  border: 1px solid var(--c-fail-border);
+  border-left: 3px solid var(--c-fail);
+  border-radius: var(--r-md);
+  background: var(--c-fail-bg);
+}
+
+.error-summary:focus {
+  outline: none;
+  box-shadow: var(--focus-fail);
+}
+
+.error-summary__title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--c-fail);
+}
+
+.error-summary__list,
+.error-summary ul {
+  margin: var(--s-2) 0 0;
+  padding-left: var(--s-5);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--c-text-secondary);
+}
+
+.error-summary a {
+  color: var(--c-fail);
+  font-weight: var(--fw-medium);
+}
+
+.error-summary a:hover {
+  color: var(--c-fail);
+}
+
+/* ==========================================================================
+   Pagination
+   ========================================================================== */
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+.pagination__info {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-muted);
+}
+
+.pagination__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   Toast - reserved for a transient confirmation; hidden on paper.
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  right: var(--s-5);
+  bottom: var(--s-5);
+  z-index: var(--z-toast);
+  max-width: 22rem;
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-strong);
+  border-left: 3px solid var(--c-accent);
+  border-radius: var(--r-md);
+  box-shadow: var(--e-3);
+  font-size: var(--fs-base);
+  color: var(--c-text);
+}

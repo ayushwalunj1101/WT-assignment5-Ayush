@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Examination Results Portal | Vishwakarma Institute of Technology, Pune</title>
+    <meta
+      name="description"
+      content="Semester examination results portal for Vishwakarma Institute of Technology, Pune. Enter MSE and ESE marks for four subjects and generate a printable statement of marks with grades, credits and SGPA."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F6F6F3" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+    />
+
+    <script>
+      /*
+       * Runs before the first paint so a stored dark theme never flashes light.
+       * 'system' deliberately stamps nothing: the CSS falls through to
+       * prefers-color-scheme when data-theme is absent.
+       */
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('vit-results-theme');
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+        } catch (error) {
+          /* Storage blocked (private mode, hardened browser): keep the system theme. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,660 @@
+/* ==========================================================================
+   gradecard.css - the artefact the application exists to produce.
+
+   Hierarchy, in order of weight: heavy rule -> institute in 35px serif ->
+   hairline -> particulars at 16px with mono values -> the table at 14px with
+   mono numerals -> heavy rule -> the SGPA at 42px mono. Three families, two
+   heavy rules, one accent square. Nothing else competes.
+   ========================================================================== */
+
+.grade-card-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  max-width: var(--w-doc);
+  margin: 0 auto var(--s-5);
+}
+
+.grade-card-toolbar__spacer {
+  margin-right: auto;
+}
+
+/* --- The sheet ----------------------------------------------------------- */
+
+.grade-card {
+  max-width: var(--w-doc);
+  margin-inline: auto;
+  padding: var(--s-6) var(--s-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--e-2);
+  color: var(--c-text);
+}
+
+@media (min-width: 37.5rem) {
+  .grade-card { padding: 40px 48px; }
+}
+
+/* ==========================================================================
+   A. Masthead - the only centred block on the sheet, closed by the first of
+   the two heavy rules plus a 1px companion line 3px below it.
+   ========================================================================== */
+
+.grade-card__masthead {
+  position: relative;
+  padding-bottom: var(--s-5);
+  border-bottom: 2px solid var(--c-rule);
+  text-align: center;
+}
+
+.grade-card__masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;          /* 2px rule + a 3px gap + this 1px line */
+  height: 1px;
+  background: var(--c-border-strong);
+}
+
+.grade-card__emblem {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto var(--s-3);
+  background: var(--c-accent);
+  color: #FFFFFF;
+  border-radius: var(--r-xs);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  user-select: none;
+}
+
+.grade-card__trust {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-muted);
+}
+
+.grade-card__institute {
+  margin: var(--s-1) 0;
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  /* 35px is the target; the clamp only protects the line from wrapping into
+     three lines on a 360px screen. Print pins it at 20pt. */
+  font-size: clamp(1.5rem, 4.8vw, var(--fs-h1));
+  line-height: 1.2;
+  letter-spacing: var(--tr-h1);
+  color: var(--c-text);
+  text-wrap: balance;
+}
+
+.grade-card__autonomy,
+.grade-card__office {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--c-text-secondary);
+}
+
+.grade-card__office {
+  margin-top: 2px;
+}
+
+.grade-card__doctitle {
+  margin: var(--s-4) 0 0;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-doctitle);
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+
+/* ==========================================================================
+   B. Particulars
+   ========================================================================== */
+
+.grade-card__particulars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--s-9);
+  row-gap: var(--s-4);
+  margin: 0;
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--c-border-strong);
+}
+
+/* Works whether the class sits on the <dl> itself or on a wrapper around it. */
+.grade-card__particulars > dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--s-9);
+  row-gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+}
+
+.grade-card__particulars > div,
+.grade-card__particulars > dl > div,
+.grade-card__particular {
+  min-width: 0;
+}
+
+.grade-card__particulars dt {
+  margin-bottom: 2px;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.grade-card__particulars dd {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+/* PRN, semester and the dates carry .num and so become monospace. */
+@media (min-width: 37.5rem) {
+  .grade-card__particulars,
+  .grade-card__particulars > dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   C. The four-subject table. No card frame - it is already inside the sheet.
+   ========================================================================== */
+
+.marks-table {
+  width: 100%;
+  margin: var(--s-6) 0;
+  border-collapse: collapse;
+  border-top: 1px solid var(--c-border-strong);
+  border-bottom: 1px solid var(--c-border-strong);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+}
+
+.marks-table caption,
+.marks-table__caption {
+  caption-side: top;
+  padding: 0 0 var(--s-2);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  text-align: left;
+}
+
+.marks-table thead th {
+  padding: var(--s-2) var(--s-3);
+  background: var(--c-surface-subtle);
+  border-bottom: 1px solid var(--c-border-strong);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.marks-table tbody td {
+  padding: var(--s-3);
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-text);
+  vertical-align: middle;
+}
+
+.marks-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Column metrics. The order is fixed by the specification:
+   Code, Subject, Credits, MSE (30), ESE (70), Total (100), Grade, Points,
+   Result - so position is a safe hook, and data-label carries the same
+   meaning for the stacked layout below 600px. */
+/* Kept deliberately tight. These eight columns hold at most three characters
+   each, so every pixel spent here is taken from the Subject column, which is
+   the only one carrying prose - "Design and Analysis of Algorithms" wraps to
+   three lines if this set is allowed to creep. */
+.marks-table thead th:nth-child(1) { width: 74px; }
+.marks-table thead th:nth-child(3) { width: 54px; text-align: right; }
+.marks-table thead th:nth-child(4) { width: 68px; text-align: right; }
+.marks-table thead th:nth-child(5) { width: 68px; text-align: right; }
+.marks-table thead th:nth-child(6) { width: 74px; text-align: right; }
+.marks-table thead th:nth-child(7) { width: 56px; text-align: center; }
+.marks-table thead th:nth-child(8) { width: 56px; text-align: right; }
+.marks-table thead th:nth-child(9) { width: 72px; text-align: center; }
+
+.marks-table tbody td:nth-child(1),
+.marks-table tbody td[data-label="Code"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--c-text-secondary);
+}
+
+.marks-table tbody td:nth-child(2),
+.marks-table tbody td[data-label="Subject"] {
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+}
+
+.marks-table tbody td:nth-child(3),
+.marks-table tbody td:nth-child(4),
+.marks-table tbody td:nth-child(5),
+.marks-table tbody td:nth-child(8),
+.marks-table tbody td[data-label="Credits"],
+.marks-table tbody td[data-label="MSE (30)"],
+.marks-table tbody td[data-label="ESE (70)"],
+.marks-table tbody td[data-label="Points"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: right;
+}
+
+.marks-table tbody td:nth-child(6),
+.marks-table tbody td[data-label="Total (100)"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: var(--fw-semibold);
+  text-align: right;
+  color: var(--c-text);
+}
+
+.marks-table tbody td:nth-child(7),
+.marks-table tbody td[data-label="Grade"] {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+  color: var(--c-text);
+}
+
+.marks-table tbody td:nth-child(9),
+.marks-table tbody td[data-label="Result"] {
+  text-align: center;
+}
+
+/* The aggregate row. Sans 600 label, mono 600 numbers, no background fill.
+   Position selectors are avoided here because the label cell spans two
+   columns. */
+.marks-table tfoot td,
+.marks-table tfoot th {
+  padding: var(--s-3);
+  border-top: 2px solid var(--c-border-strong);
+  background: none;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+  text-align: right;
+}
+
+.marks-table tfoot tr > :first-child {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  font-size: var(--fs-micro);
+  color: var(--c-text-secondary);
+  text-align: left;
+}
+
+/* ==========================================================================
+   D. Summary - the second and last heavy rule.
+   ========================================================================== */
+
+.grade-card__summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  margin-top: var(--s-6);
+  padding-top: var(--s-6);
+  border-top: 2px solid var(--c-rule);
+}
+
+@media (min-width: 48rem) {
+  .grade-card__summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-7);
+  }
+}
+
+.summary-facts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin: 0;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.summary-fact:first-child { padding-top: 0; }
+
+.summary-fact:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.summary-fact__label {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.summary-fact__value {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+  text-align: right;
+}
+
+/* Side by side once there is room, separated by hairlines rather than boxes. */
+@media (min-width: 48rem) {
+  .summary-facts {
+    flex-direction: row;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .summary-fact {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--s-1);
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .summary-fact + .summary-fact {
+    margin-left: var(--s-6);
+    padding-left: var(--s-6);
+    border-left: 1px solid var(--c-border);
+  }
+
+  .summary-fact__value { text-align: left; }
+}
+
+/* The largest number on the page, and the only 42px type in the whole
+   application. */
+.sgpa-panel {
+  min-width: 200px;
+  padding: var(--s-5) var(--s-7);
+  background: var(--c-surface-subtle);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-md);
+  text-align: center;
+}
+
+.sgpa-panel__label {
+  display: block;
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-sgpa);
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+}
+
+.sgpa-panel__value {
+  display: block;
+  margin: var(--s-2) 0 var(--s-1);
+  font-size: var(--fs-display);
+  line-height: 1;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-display);
+  color: var(--c-text);
+}
+
+.sgpa-panel__sub {
+  display: block;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-muted);
+}
+
+/* ==========================================================================
+   E. Footer
+   ========================================================================== */
+
+.grade-card__footer {
+  margin-top: var(--s-7);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-border);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-muted);
+}
+
+.grade-card__footer > * + * {
+  margin-top: var(--s-2);
+}
+
+.grade-card__footer p {
+  margin: 0;
+}
+
+.grade-card__footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+
+.grade-card__generated {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+.grade-card__disclaimer {
+  max-width: var(--measure);
+}
+
+/* The signature block only exists on paper. */
+.grade-card__signature {
+  width: 120px;
+  margin: 40px 0 0 auto;
+  padding-top: var(--s-1);
+  border-top: 1px solid var(--c-text-secondary);
+  text-align: center;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-secondary);
+}
+
+/* --- Grade legend -------------------------------------------------------- */
+
+.grade-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-secondary);
+}
+
+.grade-legend__item,
+.grade-legend li {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.grade-legend__sep {
+  color: var(--c-border-strong);
+}
+
+.grade-legend__note {
+  margin: var(--s-2) 0 0;
+  max-width: var(--measure);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-muted);
+}
+
+/* Rendered on its own under the sheet as well as inside the footer. */
+.grade-legend--standalone {
+  max-width: var(--w-doc);
+  margin: var(--s-6) auto 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+
+/* ==========================================================================
+   Below 600px the four subjects become stacked record cards. They are the
+   primary content of this page: they never scroll sideways, never truncate
+   and never hide behind an accordion. Every row still shows MSE, ESE, total,
+   grade and result with zero interaction.
+
+   This is one of exactly two max-width queries in the set, and print.css
+   reverts it so the card layout never reaches paper.
+   ========================================================================== */
+
+@media (max-width: 599px) {
+  .marks-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .marks-table,
+  .marks-table tbody,
+  .marks-table tr,
+  .marks-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .marks-table {
+    border-top: 0;
+    border-bottom: 0;
+  }
+
+  .marks-table tr {
+    margin-bottom: var(--s-3);
+    padding: var(--s-4);
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+  }
+
+  .marks-table td,
+  .marks-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-4);
+    padding: var(--s-2) 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .marks-table td::before {
+    content: attr(data-label);
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-semibold);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    text-align: left;
+    flex: 0 0 auto;
+  }
+
+  .marks-table td[data-label="Subject"],
+  .marks-table tbody td[data-label="Subject"] {
+    display: block;
+    margin-bottom: var(--s-3);
+    padding: 0 0 var(--s-3);
+    border-bottom: 1px solid var(--c-border);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-semibold);
+    text-align: left;
+  }
+
+  .marks-table td[data-label="Subject"]::before {
+    content: none;
+  }
+
+  /* The aggregate row stays a row, laid out like the cards above it. */
+  .marks-table tfoot,
+  .marks-table tfoot tr,
+  .marks-table tfoot td,
+  .marks-table tfoot th {
+    display: block;
+    width: 100%;
+  }
+
+  .marks-table tfoot tr {
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-md);
+  }
+
+  .marks-table tfoot td,
+  .marks-table tfoot th {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-4);
+    padding: var(--s-1) 0;
+    border-top: 0;
+  }
+
+  .marks-table tfoot td::before,
+  .marks-table tfoot th::before {
+    content: attr(data-label);
+    font-family: var(--font-sans);
+    font-size: var(--fs-micro);
+    font-weight: var(--fw-semibold);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    text-align: left;
+  }
+
+  .marks-table tfoot tr > :first-child {
+    text-align: left;
+  }
+}

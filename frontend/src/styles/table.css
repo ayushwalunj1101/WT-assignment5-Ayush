@@ -1,0 +1,219 @@
+/* ==========================================================================
+   table.css - the register (.results-table) and its keyboard-reachable
+   scroll region.
+
+   This is the secondary, administrative table. It may hide columns and it
+   may scroll sideways. The grade card's four-subject .marks-table may do
+   neither - see gradecard.css.
+   ========================================================================== */
+
+.table-scroll {
+  overflow-x: auto;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-md);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* The wrapper carries role="region" and tabIndex={0} unconditionally: a
+   redundant tab stop on a wide screen is not a WCAG failure, an unreachable
+   scroll container is. */
+.table-scroll:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: -1px;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: var(--c-surface);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+}
+
+/* Wide enough that the seven-column desktop layout never crushes a column;
+   below 640px three columns are hidden instead, and the remaining four fit
+   without a scroll. */
+@media (min-width: 40rem) {
+  .results-table { min-width: 44rem; }
+}
+
+.results-table caption {
+  caption-side: top;
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  color: var(--c-text-muted);
+  text-align: left;
+}
+
+.results-table thead th {
+  padding: 10px var(--s-4);
+  background: var(--c-surface-subtle);
+  border-bottom: 1px solid var(--c-border-strong);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.results-table td,
+.results-table tbody th {
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--c-border);
+  color: var(--c-text-secondary);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.results-table tbody th[scope="row"] {
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+  text-align: left;
+}
+
+.results-table tbody tr:last-child td,
+.results-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.results-table tbody tr:hover {
+  background: var(--c-accent-soft);
+}
+
+/* Numeric columns: right aligned, monospace, tabular. The family and figures
+   come from the global .num rule in base.css. */
+.results-table td.num,
+.results-table th.num,
+.results-table .col-marks,
+.results-table .col-percentage,
+.results-table .col-sgpa,
+.results-table .col-semester {
+  text-align: right;
+}
+
+.results-table td.col-result,
+.results-table th.col-result {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.results-table td.col-actions,
+.results-table th.col-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Fixed layout needs the widths declared; the student name takes what is
+   left over. */
+.results-table .col-prn        { width: 9.5rem; }
+.results-table .col-programme  { width: 8rem; }
+.results-table .col-semester   { width: 5rem; }
+.results-table .col-marks      { width: 6.5rem; }
+.results-table .col-percentage { width: 6.5rem; }
+.results-table .col-sgpa       { width: 5.5rem; }
+.results-table .col-result     { width: 6.5rem; }
+.results-table .col-updated    { width: 9rem; }
+.results-table .col-actions    { width: 6rem; }
+
+.results-table .col-prn a {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
+/* Sortable headers stay real buttons; the header cell keeps its own type. */
+.results-table thead th .th-sort,
+.results-table thead th button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.results-table thead th .th-sort:hover,
+.results-table thead th button:hover {
+  color: var(--c-text);
+}
+
+.results-table thead th[aria-sort="ascending"],
+.results-table thead th[aria-sort="descending"] {
+  color: var(--c-text);
+}
+
+.results-table thead th[aria-sort="ascending"] .th-sort::after,
+.results-table thead th[aria-sort="ascending"] button::after {
+  content: "\25B2";
+  font-size: 0.625em;
+}
+
+.results-table thead th[aria-sort="descending"] .th-sort::after,
+.results-table thead th[aria-sort="descending"] button::after {
+  content: "\25BC";
+  font-size: 0.625em;
+}
+
+/* A 2% tint, and only once the register is long enough to need help
+   tracking a row across. The pair of :nth-last-child(n+9) selectors is a
+   quantity query: it matches every row only when there are nine or more. */
+.results-table tbody tr:nth-last-child(n+9):nth-child(even),
+.results-table tbody tr:nth-last-child(n+9) ~ tr:nth-child(even),
+.results-table--zebra tbody tr:nth-child(even) {
+  background: var(--c-zebra);
+}
+
+.results-table tbody tr:nth-last-child(n+9):nth-child(even):hover,
+.results-table tbody tr:nth-last-child(n+9) ~ tr:nth-child(even):hover,
+.results-table--zebra tbody tr:nth-child(even):hover {
+  background: var(--c-accent-soft);
+}
+
+/* The dashboard's recent-five list. */
+.results-table--compact td,
+.results-table--compact tbody th {
+  padding: var(--s-2) var(--s-4);
+}
+
+.results-table--compact thead th {
+  padding: var(--s-2) var(--s-4);
+}
+
+/* ==========================================================================
+   Below 640px the register drops its three secondary columns. Reg. No.,
+   Student, SGPA and Result always survive, and nothing is lost - the grade
+   card shows every hidden field.
+
+   One of exactly two max-width queries in the whole set; the other is the
+   grade card's card transform.
+   ========================================================================== */
+
+@media (max-width: 39.9375rem) {
+  .results-table .col-programme,
+  .results-table .col-semester,
+  .results-table .col-updated {
+    display: none;
+  }
+
+  .results-table thead th,
+  .results-table td,
+  .results-table tbody th {
+    padding-inline: var(--s-3);
+  }
+
+  .results-table .col-prn { width: 8.5rem; }
+}

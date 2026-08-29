@@ -1,0 +1,28 @@
+# --- backend ---
+target/
+*.class
+*.jar
+# The Maven wrapper here is maven-wrapper 3.3.4 with distributionType=only-script,
+# so there is no maven-wrapper.jar to keep or exclude - mvnw.cmd and
+# .mvn/wrapper/maven-wrapper.properties are the whole wrapper and both are tracked.
+
+# --- frontend ---
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# --- editors / os ---
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- logs ---
+*.log
+npm-debug.log*
